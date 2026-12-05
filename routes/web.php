@@ -26,7 +26,7 @@ Route::middleware('guest')->group(function (): void {
 });
 
 Route::middleware('auth')->group(function (): void {
-    Route::get('/dashboard', fn () => redirect()->route('bookings.index'))->name('dashboard');
+    Route::get('/dashboard', fn () => redirect()->route('admin.rooms.index'))->name('dashboard');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::get('/rooms/{room}/book', [BookingController::class, 'create'])->name('bookings.create');
     Route::post('/rooms/{room}/book', [BookingController::class, 'store'])->name('bookings.store');
@@ -34,7 +34,7 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/my-bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
 
     Route::middleware('can:access-admin')->prefix('admin')->name('admin.')->group(function (): void {
-        Route::get('/', fn () => redirect()->route('admin.rooms.index'))->name('dashboard');
+        Route::get('/', fn () => redirect()->route('admin.rooms.index'));
         Route::resource('rooms', AdminRoomController::class)->except('show');
         Route::get('/bookings', [AdminBookingController::class, 'index'])->name('bookings.index');
         Route::patch('/bookings/{booking}', [AdminBookingController::class, 'update'])->name('bookings.update');

@@ -48,7 +48,7 @@
         <form action="{{ route('login.store') }}" method="POST" class="mt-8 space-y-5">
           @csrf
           <label class="block">
-            <span class="text-sm font-medium">University email</span>
+            <span class="text-sm font-medium">Your email</span>
             <input type="email" name="email" value="{{ old('email') }}" placeholder="you@university.edu" required autofocus autocomplete="username" class="mt-2 w-full border border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-pine focus:ring-1 focus:ring-pine" />
             @error('email')<span class="mt-1 block text-sm text-red-700">{{ $message }}</span>@enderror
           </label>
