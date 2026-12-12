@@ -26,7 +26,6 @@ Route::middleware('guest')->group(function (): void {
 });
 
 Route::middleware('auth')->group(function (): void {
-    Route::get('/dashboard', fn () => redirect()->route('admin.rooms.index'))->name('dashboard');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::get('/rooms/{room}/book', [BookingController::class, 'create'])->name('bookings.create');
     Route::post('/rooms/{room}/book', [BookingController::class, 'store'])->name('bookings.store');
